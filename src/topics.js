@@ -39,7 +39,7 @@ export const topics = [
     "id": 4,
     "category": "Allgemein",
     "title": "Warum DEVK?",
-    "description": "An der DEVK finde ich besonders interessant, dass ein etabliertes Versicherungsunternehmen seine IT und seine Schnittstellen modernisiert. Ich möchte in einem Umfeld arbeiten, in dem IT eine wichtige Rolle für die Geschäftsprozesse spielt und in dem ich langfristig Verantwortung übernehmen und mich fachlich weiterentwickeln kann."
+    "description": "Die DEVK ist eines der größeren Versicherungsunternehmen in Deutschland. Mit über vier Millionen Kunden kann ich mir gut vorstellen, wie wichtig die Digitalisierung, die Integration verschiedener Systeme und insbesondere sichere und zuverlässige APIs für das Unternehmen sind. Genau diesen technischen Aspekt finde ich sehr interessant, vor allem weil ich mich bereits in meinen bisherigen Projekten mit ähnlichen Themen beschäftigt habe. Deshalb sehe ich die Stelle als eine gute Möglichkeit, meine bisherigen Erfahrungen einzubringen, mich fachlich weiterzuentwickeln und neue technische Herausforderungen in einem größeren Unternehmen anzugehen."
   },
   {
     "id": 5,
