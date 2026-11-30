@@ -12,7 +12,7 @@ export const topics = [
       {
         "title": "TKDeutschland",
         "text": "**Meine letzte berufliche Station war bei TKDeutschland.** Dort habe ich als Backend-Entwickler gearbeitet. Die TKD ist ein IT-Dienstleister und bietet anderen Unternehmen verschiedene Lösungen rund um mobile Geräte an, zum Beispiel Smartphones, Tablets und Laptops. Das Unternehmen kümmert sich um die Vermietung, die Verwaltung, die Konfiguration und auch die Rücknahme dieser Geräte.\n\nIch war dort Teil eines Entwicklungsteams und habe an verschiedenen Projekten gearbeitet, vor allem im Bereich Microservices, API-Entwicklung und Systemintegration. Wir hatten zum Beispiel verschiedene Services für die Konfiguration von Geräten, die Verwaltung von Dateien und den Versand von Benachrichtigungen. Meine Aufgaben waren hauptsächlich die Entwicklung neuer Funktionen, die Entwicklung und Absicherung von APIs und die Kommunikation zwischen verschiedenen Systemen. Wir haben auch externe Systeme eingebunden, zum Beispiel Microsoft Graph und ERP-Systeme. Natürlich waren auch automatisierte Tests, Performance, Sicherheit und CI/CD ein wichtiger Teil unserer täglichen Arbeit. Technisch habe ich hauptsächlich mit Symfony, PHP, Docker, Redis, Temporal und verschiedenen Azure-Technologien gearbeitet.",
-        "leavingReason": "Bei TKDeutschland hat sich mit der Zeit die technische Ausrichtung geändert. Ursprünglich war geplant, mehrere Microservices mit PHP und Symfony zu entwickeln. Später hat das Unternehmen entschieden, wieder stärker auf .NET zu setzen. Für mich war das eine strategische Entscheidung des Unternehmens, die ich natürlich respektiere. Ich wollte aber weiterhin im Bereich Backend, API-Entwicklung und Systemintegration arbeiten und meine bisherigen Erfahrungen weiter vertiefen. Deshalb habe ich mich beruflich neu orientiert."
+        "leavingReason": "Bei TKDeutschland war ursprünglich geplant, mehrere neue Microservices mit PHP und Symfony zu entwickeln. Allerdings wurde dieses Projekt später eingestellt. Danach lag der Fokus hauptsächlich auf dem Refactoring unserer bestehenden .NET-Legacy-Systeme. Das war nicht mehr die Richtung, in der ich mich beruflich weiterentwickeln wollte. Ich wollte weiterhin an modernen Backend-Architekturen arbeiten, neue APIs und Services entwickeln und mich mit der Integration verschiedener Systeme beschäftigen. Deshalb habe ich mich entschieden, nach einer neuen beruflichen Herausforderung zu suchen."
       },
       {
         "title": "Hinke GmbH",
@@ -54,7 +54,7 @@ export const topics = [
     "id": 6,
     "category": "Allgemein",
     "title": "Warum ein Wechsel?",
-    "description": "Bei meinem letzten Arbeitgeber hat sich die technische Ausrichtung verändert. Ich möchte meine Erfahrung in der Backend-Entwicklung nutzen und mich stärker mit API-Architektur, Sicherheit und Systemintegration beschäftigen."
+    "description": "Bei TKDeutschland war ursprünglich geplant, mehrere neue Microservices mit PHP und Symfony zu entwickeln. Allerdings wurde dieses Projekt später eingestellt. Danach lag der Fokus hauptsächlich auf dem Refactoring unserer bestehenden .NET-Legacy-Systeme. Das war nicht mehr die Richtung, in der ich mich beruflich weiterentwickeln wollte. Ich wollte weiterhin an modernen Backend-Architekturen arbeiten, neue APIs und Services entwickeln und mich mit der Integration verschiedener Systeme beschäftigen. Deshalb habe ich mich entschieden, nach einer neuen beruflichen Herausforderung zu suchen."
   },
   {
     "id": 7,
