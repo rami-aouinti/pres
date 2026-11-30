@@ -11,6 +11,9 @@
   "dependencies": {
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "vite": "6.4.1"
+    "vite": "6.4.1",
+    "@tiptap/react": "2.11.5",
+    "@tiptap/starter-kit": "2.11.5",
+    "@tiptap/pm": "2.11.5"
   }
 }
