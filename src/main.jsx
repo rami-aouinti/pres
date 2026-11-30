@@ -10,12 +10,16 @@ function App(){
  const [edits,setEdits]=useState(loadEdits),[editing,setEditing]=useState(false);
  function saveAnswer(key,doc){const next={...edits,[key]:doc};localStorage.setItem('pres.answers.v1',JSON.stringify(next));setEdits(next)}
  const [step,setStep]=useState(0);
+ const [reasonOpen,setReasonOpen]=useState(false),[reasonEditing,setReasonEditing]=useState(false);
+ const reasonDialog=useRef(null);
+ useEffect(()=>{const el=reasonDialog.current;if(reasonOpen&&el&&!el.open)el.showModal()},[reasonOpen]);
+ function closeReason(){if(!reasonEditing)setReasonOpen(false)}
  const answerBody=useRef(null);
- function choose(topic){if(editing)return;setStep(0);setSelected(topic)}
+ function choose(topic){if(editing||reasonEditing)return;setReasonOpen(false);setStep(0);setSelected(topic)}
  const [floating,setFloating]=useState(null),[error,setError]=useState('');
  const pipRef=useRef(null),opening=useRef(false),articleRef=useRef(null);
  const [pending,setPending]=useState(false);
- function openCard(topic){if(editing||opening.current)return;choose(topic);if(pipRef.current){pipRef.current.focus();return;}void detach(topic,0)}
+ function openCard(topic){if(editing||reasonEditing||opening.current)return;choose(topic);if(pipRef.current){pipRef.current.focus();return;}void detach(topic,0)}
  useEffect(()=>{if(answerBody.current)answerBody.current.scrollTop=0},[step,selected,floating]);
  useEffect(()=>()=>pipRef.current?.close(),[]);
  async function detach(topic=selected,index=step){
@@ -34,7 +38,7 @@ function App(){
    win.document.body.style.margin='0';
    win.document.body.classList.add('pip-body');
    const style=win.document.createElement('style');style.textContent='.pip-body{height:100vh;overflow:auto}.floating-answer{padding:16px;max-height:none;min-height:0}.floating-answer.wizard{max-height:100vh}.floating-answer .rich-answer{font-size:17px;line-height:1.55}.floating-answer .rich-answer.large{font-size:23px}.floating-answer h2{font-size:22px;margin:12px 0}.floating-answer footer{margin-top:12px;padding-top:10px}.floating-answer .editor-actions{margin:8px 0}';win.document.head.append(style);
-   win.addEventListener('pagehide',()=>{pipRef.current=null;setFloating(null);setEditing(false);setSelected(null)},{once:true});
+   win.addEventListener('pagehide',()=>{pipRef.current=null;setFloating(null);setEditing(false);setReasonOpen(false);setReasonEditing(false);setSelected(null)},{once:true});
    setFloating(win);
   }catch(e){setError('Fenster konnte nicht geöffnet werden: '+e.message)}finally{opening.current=false;setPending(false)}
  }
@@ -48,7 +52,10 @@ function App(){
  const answerKey=selected?selected.id+':'+(steps?step:'answer'):'';
  const doc=selected?(edits[answerKey]??initialDoc(steps?steps[step].text:selected.description)):null;
  const content=selected&&<RichAnswer key={answerKey} doc={doc} large={large} editing={editing} onEditing={setEditing} onSave={value=>saveAnswer(answerKey,value)}/>;
- const answer=selected&&<article ref={articleRef} className={(steps?'wizard ':'')+(floating?'floating-answer':'')}><div className="modal-top"><span className="tag">{selected.category}</span><div>{!floating&&<button disabled={editing} onClick={()=>detach()}>↗ Auslagern</button>} <button aria-label="Schließen" disabled={editing} onClick={()=>{if(floating)floating.close();else setSelected(null)}}>✕</button></div></div><h2 id="modal-title">{selected.title}</h2>{steps?<><div className="wizard-progress"><span className="tag">Schritt {step+1} von {steps.length}</span><progress max={steps.length} value={step+1}/></div><div className="step-tabs" aria-label="Einführungsschritte">{steps.map((s,i)=><button key={s.title} aria-current={i===step?'step':undefined} className={i===step?'active':''} disabled={editing} onClick={()=>setStep(i)}><span>{i+1}</span> {s.title}</button>)}</div><div className="wizard-body" ref={answerBody} key={step}><h3>{steps[step].title}</h3>{content}</div></>:content}{error&&<p role="alert">{error}</p>}<footer><button onClick={()=>steps?setStep(s=>Math.max(0,s-1)):move(-1)} disabled={editing||!!steps&&step===0}>← Zurück</button><button onClick={()=>setLarge(!large)} aria-pressed={large}>Aa</button><button disabled={editing} onClick={()=>steps&&step<steps.length-1?setStep(s=>s+1):move(1)}>{steps&&step===steps.length-1?'Nächstes Thema →':'Weiter →'}</button></footer></article>;
+ const reason=steps?.[step]?.leavingReason;
+ const reasonKey=selected?.id+':'+step+':leaving';
+ const reasonModal=reasonOpen&&reason&&<dialog ref={reasonDialog} className="reason-dialog" aria-labelledby="reason-title" onCancel={e=>{e.preventDefault();e.stopPropagation();closeReason()}} onClick={e=>{e.stopPropagation();if(e.target===reasonDialog.current)closeReason()}}><article><div className="modal-top"><span className="tag">{steps[step].title}</span><button aria-label="Schließen" disabled={reasonEditing} onClick={closeReason}>✕</button></div><h2 id="reason-title">Warum haben Sie das Unternehmen verlassen?</h2><RichAnswer key={reasonKey} doc={edits[reasonKey]??initialDoc(reason)} large={large} editing={reasonEditing} onEditing={setReasonEditing} onSave={value=>saveAnswer(reasonKey,value)}/><footer><button disabled={reasonEditing} onClick={closeReason}>← Zurück zur Einführung</button></footer></article></dialog>;
+ const answer=selected&&<article ref={articleRef} className={(steps?'wizard ':'')+(floating?'floating-answer':'')}><div className="modal-top"><span className="tag">{selected.category}</span><div>{!floating&&<button disabled={editing} onClick={()=>detach()}>↗ Auslagern</button>} <button aria-label="Schließen" disabled={editing} onClick={()=>{if(floating)floating.close();else setSelected(null)}}>✕</button></div></div><h2 id="modal-title">{selected.title}</h2>{steps?<><div className="wizard-progress"><span className="tag">Schritt {step+1} von {steps.length}</span><progress max={steps.length} value={step+1}/></div><div className="step-tabs" aria-label="Einführungsschritte">{steps.map((s,i)=><button key={s.title} aria-current={i===step?'step':undefined} className={i===step?'active':''} disabled={editing} onClick={()=>setStep(i)}><span>{i+1}</span> {s.title}</button>)}</div><div className="wizard-body" ref={answerBody} key={step}><h3>{steps[step].title}</h3>{content}{reason&&<button className="reason-trigger" disabled={editing} onClick={()=>setReasonOpen(true)}>Warum der Wechsel? →</button>}</div></>:content}{error&&<p role="alert">{error}</p>}<footer><button onClick={()=>steps?setStep(s=>Math.max(0,s-1)):move(-1)} disabled={editing||!!steps&&step===0}>← Zurück</button><button onClick={()=>setLarge(!large)} aria-pressed={large}>Aa</button><button disabled={editing} onClick={()=>steps&&step<steps.length-1?setStep(s=>s+1):move(1)}>{steps&&step===steps.length-1?'Nächstes Thema →':'Weiter →'}</button></footer>{reasonModal}</article>;
  return <main><header><div><span className="eyebrow">INTERVIEW TRAINER · DEVK</span><h1>Senior API Entwickler</h1><p>Gesprächsvorbereitung · Themen und Antworten</p></div><button className="secondary" onClick={()=>setDark(!dark)}>{dark?'☀ Hell':'☾ Dunkel'}</button></header>
  <input aria-label="Themen suchen" placeholder="Themen suchen…" value={query} onChange={e=>setQuery(e.target.value)}/>
  <nav aria-label="Kategorien">{categories.map(c=><button key={c} aria-pressed={category===c} className={category===c?'active':''} onClick={()=>setCategory(c)}>{c}</button>)}</nav>
