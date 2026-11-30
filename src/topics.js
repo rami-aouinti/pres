@@ -23,6 +23,37 @@ export const topics = [
         "title": "Wizmo GmbH",
         "text": "**Meine erste berufliche Station war bei der Wizmo GmbH in Berlin.** Dort habe ich als Junior Fullstack-Entwickler angefangen. Wizmo ist ein IT-Dienstleister, der individuelle Softwarelösungen und E-Commerce-Lösungen für verschiedene Kunden entwickelt. Dort habe ich an unterschiedlichen Kundenprojekten gearbeitet, zum Beispiel für Raucon und First Medical. Im E-Commerce-Bereich habe ich hauptsächlich mit Shopware 5 und Shopware 6 gearbeitet. Ich habe individuelle Plugins entwickelt, bestehende Onlineshops erweitert, Schnittstellen implementiert und auch verschiedene Webanwendungen entwickelt. In dieser Zeit habe ich viel gelernt, sowohl technisch als auch in der Zusammenarbeit mit Kunden und anderen Entwicklern.",
         "leavingReason": "Bei Wizmo habe ich als Junior angefangen und in den ersten Jahren viel gelernt. Nach einiger Zeit wollte ich den nächsten beruflichen Schritt machen und mehr Verantwortung übernehmen. Bei Hinke hatte ich die Möglichkeit, nicht nur an einzelnen Kundenprojekten zu arbeiten, sondern verschiedene interne Systeme und einen Onlineshop langfristig mitzuentwickeln. Außerdem konnte ich direkter mit den Fachabteilungen zusammenarbeiten und eigene technische Entscheidungen treffen. Das war für mich eine gute Möglichkeit, mich weiterzuentwickeln."
+      },
+      {
+        "title": "Warum DEVK?",
+        "question": "Warum interessieren Sie sich für die DEVK?",
+        "text": "Die DEVK ist eines der größeren Versicherungsunternehmen in Deutschland. Mit über vier Millionen Kunden kann ich mir gut vorstellen, wie wichtig die Digitalisierung, die Integration verschiedener Systeme und insbesondere sichere und zuverlässige APIs für das Unternehmen sind. Genau diesen technischen Aspekt finde ich sehr interessant, vor allem weil ich mich bereits in meinen bisherigen Projekten mit ähnlichen Themen beschäftigt habe. Deshalb sehe ich die Stelle als eine gute Möglichkeit, meine bisherigen Erfahrungen einzubringen, mich fachlich weiterzuentwickeln und neue technische Herausforderungen in einem größeren Unternehmen anzugehen.",
+        "sharedKey": "4:answer"
+      },
+      {
+        "title": "Erwartungen",
+        "question": "Was erwarten Sie von Ihrer neuen Stelle?",
+        "text": "Ich wünsche mir abwechslungsreiche Aufgaben, bei denen ich sowohl an bestehenden Anwendungen arbeiten als auch neue Funktionen entwickeln kann.\n\nMir ist wichtig, dass ich technisch arbeiten kann, aber auch die fachlichen Anforderungen verstehe. Außerdem wünsche ich mir ein gutes Team, einen offenen Austausch und die Möglichkeit, mich langfristig weiterzuentwickeln."
+      },
+      {
+        "title": "Arbeitgeber",
+        "question": "Was ist Ihnen bei einem Arbeitgeber wichtig?",
+        "text": "Mir sind ein gutes Arbeitsklima, ein respektvoller Umgang und eine gute Zusammenarbeit im Team wichtig.\n\nAußerdem finde ich es wichtig, dass man offen über technische Lösungen sprechen kann und gemeinsam versucht, gute Ergebnisse zu erreichen."
+      },
+      {
+        "title": "In 5 Jahren",
+        "question": "Wo sehen Sie sich in fünf Jahren?",
+        "text": "Ich möchte mich technisch weiterentwickeln und noch mehr Erfahrung mit komplexen Anwendungen und Systemarchitekturen sammeln.\n\nBesonders interessiere ich mich auch für die Integration von KI in bestehende Anwendungen und Geschäftsprozesse. Ich finde es spannend, wie man KI sinnvoll einsetzen kann, um Prozesse zu automatisieren und Anwendungen intelligenter zu machen.\n\nGenau, allgemein sehe ich mich weiterhin in der Softwareentwicklung, mit mehr Verantwortung für technische Lösungen, Architekturentscheidungen und die Qualität der Anwendungen."
+      },
+      {
+        "title": "Stärken",
+        "question": "Was sind Ihre größten Stärken?",
+        "text": "Ich würde sagen, dass ich sehr lösungsorientiert bin. Wenn ich ein Problem habe, versuche ich zuerst, die Ursache zu verstehen und dann eine passende Lösung zu finden.\n\nAußerdem arbeite ich selbstständig, lerne gerne neue Technologien und kann mich relativ schnell in bestehende Projekte einarbeiten. Ich lege auch viel Wert auf sauberen und wartbaren Code."
+      },
+      {
+        "title": "Schwächen",
+        "question": "Was sind Ihre Schwächen?",
+        "text": "Manchmal beschäftige ich mich zu lange mit technischen Details, weil ich eine gute Lösung finden möchte.\n\nIch habe aber gelernt, stärker auf Prioritäten und den zeitlichen Rahmen zu achten."
       }
     ]
   },
