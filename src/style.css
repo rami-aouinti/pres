@@ -6,3 +6,5 @@
 
 /* Compact two-row navigation for ten introduction steps. */
 .step-tabs{grid-template-columns:repeat(5,minmax(0,1fr));flex-shrink:0;gap:4px}.step-tabs button{min-width:0;padding:5px 3px;line-height:1.2;font-size:11px}.step-tabs span{margin-bottom:3px}.wizard-body h3{line-height:1.3}.wizard-body{flex:1 1 auto}.wizard-progress{flex-shrink:0}.floating-answer.wizard{max-height:none;min-height:100vh}.floating-answer.wizard .wizard-body{overflow:visible}@media(max-width:350px){.step-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.step-tabs{max-height:34vh;overflow-y:auto;align-content:start}.step-tabs button{min-height:34px}
