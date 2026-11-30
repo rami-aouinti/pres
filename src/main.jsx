@@ -1,7 +1,8 @@
 import React,{useState,useRef,useEffect} from 'react';
 import {createPortal} from 'react-dom';
 import {createRoot} from 'react-dom/client';
-import {topics} from './topics.js';
+import {topics as allTopics} from './topics.js';
+const topics=allTopics.filter(topic=>[1,2,4].includes(topic.id));
 import './style.css';
 import {RichAnswer,initialDoc,plainText,loadEdits} from './RichAnswer.jsx';
 function App(){
